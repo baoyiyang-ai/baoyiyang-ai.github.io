@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baoyi, Yang — AI Engineer</title>
+<meta name="description" content="AI Engineer specializing in LLM application development, multi-agent orchestration, RAG, and prompt engineering.">
+<meta property="og:title" content="Baoyi, Yang — AI Engineer">
+<meta property="og:description" content="AI Engineer specializing in LLM application development, multi-agent orchestration, RAG, and prompt engineering.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://baoyiyang-ai.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Baoyi, Yang — AI Engineer">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Baoyi, Yang",
+  "jobTitle": "AI Engineer",
+  "url": "https://baoyiyang-ai.github.io/",
+  "sameAs": ["https://github.com/baoyiyang"]
+}
+</script>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #fafafa;
+  --border: #e5e5e5;
+  --text: #1a1a1a;
+  --text-secondary: #555555;
+  --text-tertiary: #888888;
+  --accent: #2563eb;
+  --accent-light: #eef2ff;
+  --max-width: 960px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Navigation */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav__logo {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+.nav__links {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+.nav__links a {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav__links a:hover { color: var(--accent); }
+.nav__links a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Language Toggle */
+.lang-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 200;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  line-height: 1.4;
+}
+.lang-toggle:hover {
+  background: var(--accent);
+  color: #fff;
+}
+.lang-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Content */
+.content {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header */
+.header {
+  padding: 48px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #888;
+  flex-shrink: 0;
+}
+.header__name {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  line-height: 1.2;
+}
+.header__role {
+  font-size: 16px;
+  color: var(--text-secondary);
+  font-family: system-ui, -apple-system, sans-serif;
+  margin-top: 2px;
+}
+.links {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  margin-top: 16px;
+  margin-bottom: 36px;
+  display: flex;
+  gap: 16px;
+}
+.links a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+  padding: 4px 0;
+}
+.links a:hover { border-bottom-color: var(--accent); }
+.links a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Sections */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 32px 0;
+}
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  margin-bottom: 18px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.about-text {
+  font-size: 15px;
+  color: #333;
+  line-height: 1.8;
+}
+
+/* Education */
+.edu-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+.edu-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+  font-family: system-ui, sans-serif;
+}
+.edu-degree {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.edu-school {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.edu-highlight {
+  font-size: 13px;
+  color: #666;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-style: italic;
+  margin-top: 4px;
+  line-height: 1.5;
+}
+.edu-cert {
+  font-size: 12px;
+  color: var(--accent);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+/* Skills */
+.skills-group { margin-bottom: 14px; }
+.skill-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.skill-items {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.7;
+}
+
+/* Experience */
+.exp-item { margin-bottom: 24px; }
+.exp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+.exp-role {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.exp-date {
+  font-size: 13px;
+  color: var(--text-tertiary);
+  font-family: system-ui, -apple-system, sans-serif;
+  white-space: nowrap;
+}
+.exp-company {
+  font-size: 14px;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.exp-desc {
+  font-size: 14px;
+  color: #444;
+  line-height: 1.65;
+  font-family: system-ui, -apple-system, sans-serif;
+  list-style: none;
+  padding: 0;
+}
+.exp-desc li {
+  margin-bottom: 6px;
+  padding-left: 16px;
+  position: relative;
+}
+.exp-desc li::before {
+  content: "\2022";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+.exp-desc li strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Projects */
+.project-item {
+  margin-bottom: 16px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border-radius: 6px;
+  border-left: 3px solid var(--accent);
+}
+.proj-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.proj-desc {
+  font-size: 13px;
+  color: #555;
+  line-height: 1.65;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.proj-desc strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.proj-tags {
+  margin-top: 10px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.proj-tags span {
+  font-size: 11px;
+  padding: 2px 8px;
+  background: var(--accent-light);
+  color: var(--accent);
+  border-radius: 3px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Footer */
+.footer {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 12px;
+  color: #aaa;
+  font-family: system-ui, -apple-system, sans-serif;
+  padding-bottom: 40px;
+}
+
+/* Back to Top */
+.back-to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-tertiary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.3s;
+  z-index: 50;
+  padding: 0;
+}
+.back-to-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.back-to-top:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.back-to-top:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .content { padding: 0 20px; }
+}
+@media (max-width: 640px) {
+  .nav__links { display: none; }
+  .header {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+  .avatar { width: 64px; height: 64px; font-size: 20px; }
+  .links { justify-content: center; }
+  .lang-toggle { top: 12px; right: 12px; }
+  .content { padding: 0 16px; }
+  .header__name { font-size: 22px; }
+  .section-title { font-size: 12px; }
+  .about-text { font-size: 13px; }
+  .exp-role { font-size: 13px; }
+  .exp-desc { font-size: 12px; }
+  .project-item { padding: 12px; }
+  .proj-name { font-size: 13px; }
+  .proj-desc { font-size: 11px; }
+  .edu-degree { font-size: 13px; }
+  .edu-school { font-size: 12px; }
+  .edu-highlight { font-size: 11px; }
+  .edu-cert { font-size: 10px; }
+  .skill-items { font-size: 12px; }
+  .divider { margin: 20px 0; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: 0s !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Language Toggle -->
+<button class="lang-toggle" id="lang-toggle">中文</button>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="#" class="nav__logo">Baoyi, Yang</a>
+    <ul class="nav__links">
+      <li><a href="#about" data-zh="关于" data-en="About">About</a></li>
+      <li><a href="#education" data-zh="教育背景" data-en="Education">Education</a></li>
+      <li><a href="#skills" data-zh="技能" data-en="Skills">Skills</a></li>
+      <li><a href="#experience" data-zh="工作经历" data-en="Experience">Experience</a></li>
+      <li><a href="#projects" data-zh="项目" data-en="Projects">Projects</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Content -->
+<main class="content">
+
+  <!-- Header -->
+  <header class="header" id="top">
+    <div class="avatar" aria-label="Baoyi Yang photo">BY</div>
+    <div>
+      <h1 class="header__name">Baoyi, Yang</h1>
+      <div class="header__role" data-zh="AI 工程师" data-en="AI Engineer">AI Engineer</div>
+    </div>
+  </header>
+  <div class="links">
+    <a href="https://github.com/baoyiyang" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="mailto:897095558@qq.com">Email</a>
+  </div>
+
+  <hr class="divider">
+
+  <!-- About -->
+  <section id="about">
+    <h2 class="section-title" data-zh="关于" data-en="About">About</h2>
+    <p class="about-text" data-zh="AI 工程师，6年后端经验。<strong>从 0 到 1</strong>构建企业级多智能体平台，采用 <strong>Orchestrator+Pipeline+MCP 架构</strong>，将数周人工调研压缩至 <strong>1-2 小时</strong>。评估 Spring AI / LangChain 后采用 MCP 实现更高扩展性。深耕 <strong>Agent 编排与调度、RAG、Prompt 工程、Context Engineering</strong>。带领 5 人团队交付 4 家银行客户。广东工业大学软件工程硕士（非全）。" data-en="AI Engineer with 6 years of backend experience. <strong>From 0-to-1</strong> built an enterprise multi-agent platform with <strong>Orchestrator+Pipeline+MCP architecture</strong>, compressing weeks of research into <strong>1-2 hours</strong>. Evaluated Spring AI / LangChain, adopted MCP for greater extensibility. Deep expertise in <strong>Agent orchestration &amp; scheduling, RAG, Prompt engineering, Context Engineering</strong>. Led 5-person team delivering for 4 bank clients. MSc in Software Engineering (Part-time) at GDUT.">AI Engineer with 6 years of backend experience. <strong>From 0-to-1</strong> built an enterprise multi-agent platform with <strong>Orchestrator+Pipeline+MCP architecture</strong>, compressing weeks of research into <strong>1-2 hours</strong>. Evaluated Spring AI / LangChain, adopted MCP for greater extensibility. Deep expertise in <strong>Agent orchestration &amp; scheduling, RAG, Prompt engineering, Context Engineering</strong>. Led 5-person team delivering for 4 bank clients. MSc in Software Engineering (Part-time) at GDUT.</p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- Education -->
+  <section id="education">
+    <h2 class="section-title" data-zh="教育背景" data-en="Education">Education</h2>
+    <div class="edu-item">
+      <div class="edu-logo" aria-label="Guangdong University of Technology">GDUT</div>
+      <div>
+        <div class="edu-degree" data-zh="软件工程 硕士（非全）" data-en="M.Sc. in Software Engineering (Part-time)">M.Sc. in Software Engineering (Part-time)</div>
+        <div class="edu-school" data-zh="广东工业大学 · 2024.09 - 至今" data-en="Guangdong University of Technology &middot; 2024.09 - Present">Guangdong University of Technology &middot; 2024.09 - Present</div>
+        <div class="edu-highlight" data-zh="申请人工智能领域专利一项，撰写机器学习-联邦学习（后门攻击）论文一篇；将机器学习与数据挖掘理论结合实践，先引入 OpenAI API 落地企业科创 AI 问答功能，设计上下文缓存与多轮对话机制实现产品 AI 化；后统筹搭建多智能体 LLM Agent 平台实现产品智能化升级" data-en="Applied patent in AI; published paper on machine learning &mdash; federated learning (backdoor attacks); integrated ML theory into practice &mdash; first introduced OpenAI API for enterprise AI Q&amp;A with context caching &amp; multi-round dialogue design, then orchestrated multi-agent LLM platform for intelligent product upgrade">Applied patent in AI; published paper on machine learning &mdash; federated learning (backdoor attacks); integrated ML theory into practice &mdash; first introduced OpenAI API for enterprise AI Q&amp;A with context caching &amp; multi-round dialogue design, then orchestrated multi-agent LLM platform for intelligent product upgrade</div>
+        <div class="edu-cert" data-zh="CET-6 · 软件设计师（软考中级）" data-en="CET-6 &middot; Software Designer (Intermediate)">CET-6 &middot; Software Designer (Intermediate)</div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-logo" aria-label="Guangdong University of Finance">GDFC</div>
+      <div>
+        <div class="edu-degree" data-zh="计算机科学与技术 学士" data-en="B.Sc. in Computer Science &amp; Technology">B.Sc. in Computer Science &amp; Technology</div>
+        <div class="edu-school" data-zh="广东金融学院 · 2016.09 - 2020.07" data-en="Guangdong University of Finance &middot; 2016.09 - 2020.07">Guangdong University of Finance &middot; 2016.09 - 2020.07</div>
+        <div class="edu-highlight" data-zh="国家励志奖学金（校级 top 1%）、优秀先进个人（校级 top 2%）、三好学生" data-en="National Endeavor Scholarship (top 1%), Outstanding Individual (top 2%), Merit Student">National Endeavor Scholarship (top 1%), Outstanding Individual (top 2%), Merit Student</div>
+        <div class="edu-cert" data-zh="证券从业资格证 · 银行从业资格证" data-en="Securities Qualification &middot; Banking Qualification">Securities Qualification &middot; Banking Qualification</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- Skills (after Education) -->
+  <section id="skills">
+    <h2 class="section-title" data-zh="技能" data-en="Skills">Skills</h2>
+    <div class="skills-group">
+      <div class="skill-label" data-zh="AI / ML" data-en="AI / ML">AI / ML</div>
+      <div class="skill-items" data-zh="大模型 · Agent 编排与调度 · RAG · Prompt 工程 · Context Engineering · MCP/A2A · FunctionCall · LangChain · Spring AI · LLM 结构化数据融合渲染" data-en="LLM &middot; Agent Orchestration &amp; Scheduling &middot; RAG &middot; Prompt Engineering &middot; Context Engineering &middot; MCP/A2A &middot; FunctionCall &middot; LangChain &middot; Spring AI &middot; LLM Structured Data Fusion">LLM &middot; Agent Orchestration &amp; Scheduling &middot; RAG &middot; Prompt Engineering &middot; Context Engineering &middot; MCP/A2A &middot; FunctionCall &middot; LangChain &middot; Spring AI &middot; LLM Structured Data Fusion</div>
+    </div>
+    <div class="skills-group">
+      <div class="skill-label" data-zh="编程语言" data-en="Languages">Languages</div>
+      <div class="skill-items">Python &middot; Java &middot; SQL</div>
+    </div>
+    <div class="skills-group">
+      <div class="skill-label" data-zh="框架与工具" data-en="Frameworks &amp; Tools">Frameworks &amp; Tools</div>
+      <div class="skill-items">Spring Cloud Alibaba &middot; MyBatis &middot; FastAPI &middot; ElasticSearch &middot; Redis &middot; MySQL &middot; XXL-Job &middot; Docker &middot; Git</div>
+    </div>
+    <div class="skills-group">
+      <div class="skill-label" data-zh="系统设计" data-en="System Design">System Design</div>
+      <div class="skill-items" data-zh="分布式系统 · 高并发 · 微服务 · JVM 调优 · 设计模式 · 并发编程（AQS/线程池）" data-en="Distributed Systems &middot; High Concurrency &middot; Microservices &middot; JVM Tuning &middot; Design Patterns &middot; Concurrent Programming (AQS/ThreadPool)">Distributed Systems &middot; High Concurrency &middot; Microservices &middot; JVM Tuning &middot; Design Patterns &middot; Concurrent Programming (AQS/ThreadPool)</div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- Experience -->
+  <section id="experience">
+    <h2 class="section-title" data-zh="工作经历" data-en="Experience">Experience</h2>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <span class="exp-role" data-zh="中级研发工程师" data-en="Mid-level R&amp;D Engineer">Mid-level R&amp;D Engineer</span>
+        <span class="exp-date">2023.02 - Present</span>
+      </div>
+      <div class="exp-company" data-zh="中知数通（北京）信息技术有限公司" data-en="Zhongzhi Shutong (Beijing) Info Tech">Zhongzhi Shutong (Beijing) Info Tech</div>
+      <ul class="exp-desc">
+        <li data-zh="<strong>多智能体平台</strong>：<strong>从 0 到 1</strong>统筹多智能体平台搭建，设计产业/区域/企业三类智能体一体化调度架构，<strong>将数周人工调研压缩至 1-2 小时</strong>；解决 LLM 属性错配、上下文截断、高管信息挖掘等难题" data-en="<strong>Multi-Agent Platform</strong>: <strong>From 0-to-1</strong> led multi-agent platform development, designed task dispatch &amp; unified scheduling architecture for industry, region, and enterprise agents. Led industry agent with seed data for 4-dim deep analysis (market, supply-chain, technology, policy), solving LLM attribute mismatch, context truncation, and executive info mining challenges. <strong>Compresses weeks of manual research into 1-2 hours</strong>"><strong>Multi-Agent Platform</strong>: <strong>From 0-to-1</strong> led multi-agent platform development, designed task dispatch &amp; unified scheduling architecture for industry, region, and enterprise agents. Led industry agent with seed data for 4-dim deep analysis (market, supply-chain, technology, policy), solving LLM attribute mismatch, context truncation, and executive info mining challenges. <strong>Compresses weeks of manual research into 1-2 hours</strong></li>
+        <li data-zh="<strong>团队管理</strong>：作为项目负责人带领 <strong>5 人技术小组</strong>，统筹前端/数据/业务跨部门资源，推动项目按时高质量交付" data-en="<strong>Team Leadership</strong>: As project lead, led <strong>5-person tech team</strong>, coordinated cross-department resources (frontend, data, business) for project iteration. Responsible for task breakdown, effort estimation, and development planning to drive on-time high-quality delivery"><strong>Team Leadership</strong>: As project lead, led <strong>5-person tech team</strong>, coordinated cross-department resources (frontend, data, business) for project iteration. Responsible for task breakdown, effort estimation, and development planning to drive on-time high-quality delivery</li>
+        <li data-zh="<strong>RAG 与 Prompt 工程</strong>：基于 RAG 检索实现企业与产业链精准匹配挂链，<strong>提升挂链准确率</strong>；设计 System Prompt 动态种子注入+上下文压缩，<strong>减少 LLM 属性错配幻觉</strong>" data-en="<strong>RAG &amp; Prompt Engineering</strong>: Built RAG-based industry chain database retrieval for precise enterprise-industry node matching, <strong>optimizing matching accuracy</strong>. Designed dynamic seed injection in System Prompt, streamlined Prompt focus, and context compression via summarization to <strong>reduce LLM attribute mismatch hallucinations</strong>"><strong>RAG &amp; Prompt Engineering</strong>: Built RAG-based industry chain database retrieval for precise enterprise-industry node matching, <strong>optimizing matching accuracy</strong>. Designed dynamic seed injection in System Prompt, streamlined Prompt focus, and context compression via summarization to <strong>reduce LLM attribute mismatch hallucinations</strong></li>
+        <li data-zh="<strong>分布式并发</strong>：基于 Redis SETNX/Lua 原子脚本实现分布式业务锁与执行槽位原子分配，<strong>保障多实例并发下数据一致性</strong>；设计 BaiduApiKeyPool 消除并行 Key 竞态" data-en="<strong>Distributed Concurrency</strong>: Implemented distributed business locks via Redis SETNX with conflict task result reuse, lock renewal guard coroutines for long tasks. Designed BaiduApiKeyPool for per-task independent key pool subsets to <strong>eliminate parallel research key contention</strong>. Used Redis Lua atomic scripts for execution slot ACQUIRE/RELEASE ensuring <strong>atomic allocation across multiple instances</strong>"><strong>Distributed Concurrency</strong>: Implemented distributed business locks via Redis SETNX with conflict task result reuse, lock renewal guard coroutines for long tasks. Designed BaiduApiKeyPool for per-task independent key pool subsets to <strong>eliminate parallel research key contention</strong>. Used Redis Lua atomic scripts for execution slot ACQUIRE/RELEASE ensuring <strong>atomic allocation across multiple instances</strong></li>
+        <li data-zh="<strong>客户交付</strong>：入职即承担首位客户平安银行数据持续交付，<strong>对我司顺利续约起到关键作用</strong>，个人获项目激励特别奖励" data-en="<strong>Client Delivery</strong>: On joining, took on data delivery maintenance for the company's first client (Ping An Bank), playing a <strong>key role in contract renewal</strong> and building client trust. Received special project incentive award"><strong>Client Delivery</strong>: On joining, took on data delivery maintenance for the company's first client (Ping An Bank), playing a <strong>key role in contract renewal</strong> and building client trust. Received special project incentive award</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <span class="exp-role" data-zh="后台开发工程师" data-en="Backend Developer">Backend Developer</span>
+        <span class="exp-date">2020.07 - 2022.06</span>
+      </div>
+      <div class="exp-company" data-zh="深圳前海微众银行股份有限公司" data-en="WeBank (Shenzhen Qianhai)">WeBank (Shenzhen Qianhai)</div>
+      <ul class="exp-desc">
+        <li data-zh="<strong>核心存款系统</strong>：独立负责联机/批量系统核心模块，设计分表+日终归档方案<strong>将单表数据量从 500 万降至 100 万级</strong>；设计跳批工具<strong>减少人工操作 60%</strong>" data-en="<strong>Core Deposit System</strong>: Independently developed margin, voucher, accounting modules (online) and reconciliation file module (batch). Adopted table-sharding + daily archiving to <strong>reduce per-table data from 5M to 1M rows</strong>. Designed batch-jump tool <strong>reducing manual ops by 60%</strong>. Resolved distributed transaction anomalies, hot-account balance errors, and slow SQL for stable batch processing"><strong>Core Deposit System</strong>: Independently developed margin, voucher, accounting modules (online) and reconciliation file module (batch). Adopted table-sharding + daily archiving to <strong>reduce per-table data from 5M to 1M rows</strong>. Designed batch-jump tool <strong>reducing manual ops by 60%</strong>. Resolved distributed transaction anomalies, hot-account balance errors, and slow SQL for stable batch processing</li>
+        <li data-zh="<strong>反洗钱工具</strong>：独立设计脱敏字段排查与修复工具，<strong>缩减 50% 工时达到银监会标准，减少 70% 人力投入</strong>" data-en="<strong>Anti-Money-Laundering Tool</strong>: Independently designed tool for desensitized field inspection and remediation in core deposit system for AML compliance, <strong>reducing 50% work hours</strong> to meet CBIRC standards and <strong>70% manpower</strong>"><strong>Anti-Money-Laundering Tool</strong>: Independently designed tool for desensitized field inspection and remediation in core deposit system for AML compliance, <strong>reducing 50% work hours</strong> to meet CBIRC standards and <strong>70% manpower</strong></li>
+        <li data-zh="<strong>运维工具</strong>：值班期间独立设计运维巡检与资源释放工具，<strong>减少值班人力 20% 工作量及部门磁盘/人力支出</strong>" data-en="<strong>Ops Tooling</strong>: Independently developed ops inspection and resource release tools during on-call shifts, <strong>reducing 20% on-call workload</strong> and department spending on disk resources and manpower"><strong>Ops Tooling</strong>: Independently developed ops inspection and resource release tools during on-call shifts, <strong>reducing 20% on-call workload</strong> and department spending on disk resources and manpower</li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2 class="section-title" data-zh="项目" data-en="Projects">Projects</h2>
+
+    <div class="project-item">
+      <div class="proj-name" data-zh="智能一体化平台" data-en="Intelligent Integration Platform">Intelligent Integration Platform</div>
+      <div class="proj-desc" data-zh="<strong>Orchestrator+Pipeline+MCP 架构</strong>，驱动产业/区域智能体实现 4 维并行研究与自动报告生成，<strong>将数周人工调研压缩至 1-2 小时</strong>。评估 Spring AI / LangChain 后采用 MCP 实现更高扩展性。实现 6 大一体化调度机制与 Context Engineering 长上下文管理，新增智能体仅需映射配置无需改动调度代码。设计 LLM 输出容错重试与多策略解析机制。" data-en="<strong>Orchestrator+Pipeline+MCP architecture</strong> driving industry/regional agents for 4-dim research and automated reporting, <strong>compressing weeks of research into 1-2 hours</strong>. Evaluated Spring AI / LangChain, adopted MCP for greater extensibility. Implemented 6 unified scheduling mechanisms + Context Engineering for long-context management &mdash; adding new agents requires only mapping config. Designed LLM output fault-tolerant retry with multi-strategy parsing."><strong>Orchestrator+Pipeline+MCP architecture</strong> driving industry/regional agents for 4-dim research and automated reporting, <strong>compressing weeks of research into 1-2 hours</strong>. Evaluated Spring AI / LangChain, adopted MCP for greater extensibility. Implemented 6 unified scheduling mechanisms + Context Engineering for long-context management &mdash; adding new agents requires only mapping config. Designed LLM output fault-tolerant retry with multi-strategy parsing.</div>
+      <div class="proj-tags">
+        <span>Agent</span><span>MCP</span><span>Spring AI</span><span>LangChain</span><span>RAG</span><span>Context Eng.</span><span>Prompt Eng.</span>
+      </div>
+    </div>
+
+    <div class="project-item">
+      <div class="proj-name" data-zh="科技企业成长性及科技力评估系统" data-en="Tech Enterprise Growth &amp; Capability Assessment System">Tech Enterprise Growth &amp; Capability Assessment System</div>
+      <div class="proj-desc" data-zh="<strong>企业评估平台</strong>，服务平安银行等 <strong>4 家客户</strong>，覆盖贷款准入/风险追踪/企业 AI 问答。设计 ES Scroll+XXL-Job+Redis 异步导出支持 <strong>1 万+批量导出</strong>；通过缓存预热+异步化<strong>性能提升 30%+</strong>；慢 SQL 优化将接口耗时从 <strong>2000ms 降至 200ms 以内</strong>。" data-en="<strong>Enterprise assessment platform</strong> serving Ping An Bank and <strong>4 bank clients</strong> for loan approval, marketing segmentation, and AI Q&amp;A. Designed ES Scroll+XXL-Job+Redis async export for <strong>10K+ batch export</strong>; cache preheating + async for <strong>30%+ performance gain</strong>; slow SQL optimization from <strong>2000ms to under 200ms</strong>."><strong>Enterprise assessment platform</strong> serving Ping An Bank and <strong>4 bank clients</strong> for loan approval, marketing segmentation, and AI Q&amp;A. Designed ES Scroll+XXL-Job+Redis async export for <strong>10K+ batch export</strong>; cache preheating + async for <strong>30%+ performance gain</strong>; slow SQL optimization from <strong>2000ms to under 200ms</strong>.</div>
+      <div class="proj-tags">
+        <span>ElasticSearch</span><span>AI Q&amp;A</span><span>SQL Optim.</span><span>XXL-Job</span>
+      </div>
+    </div>
+
+    <div class="project-item">
+      <div class="proj-name" data-zh="存款核心系统" data-en="Core Deposit System">Core Deposit System</div>
+      <div class="proj-desc" data-zh="<strong>全行分布式核心系统</strong>，日交易流水超 <strong>5000 万</strong>，分联机/批量/小总账三个子系统。独立负责核心模块，分表+归档<strong>将单表数据从 500 万降至 100 万级</strong>；设计跳批工具<strong>减少人工操作 60%</strong>；排查分布式事务/热点账户/慢 SQL 等故障保障批跑稳定。" data-en="<strong>Bank-wide distributed core system</strong> with <strong>50M+ daily transactions</strong> across online/batch/sub-ledger subsystems. Independently developed core modules; table-sharding <strong>reduced per-table data from 5M to 1M rows</strong>; batch-jump tool <strong>reduced manual ops by 60%</strong>; resolved distributed transaction anomalies and slow SQL for stable batch processing."><strong>Bank-wide distributed core system</strong> with <strong>50M+ daily transactions</strong> across online/batch/sub-ledger subsystems. Independently developed core modules; table-sharding <strong>reduced per-table data from 5M to 1M rows</strong>; batch-jump tool <strong>reduced manual ops by 60%</strong>; resolved distributed transaction anomalies and slow SQL for stable batch processing.</div>
+      <div class="proj-tags">
+        <span>Distributed Systems</span><span>High Concurrency</span><span>SQL Optim.</span>
+      </div>
+    </div>
+
+    <div class="project-item">
+      <div class="proj-name" data-zh="组合交易批量文件系统" data-en="Batch File Reconciliation System">Batch File Reconciliation System</div>
+      <div class="proj-desc" data-zh="<strong>分布式对账文件系统</strong>，从核心系统解耦提升性能。采用本地消息表+最终一致性解决多子账户分布式事务一致性；设计"一锁二判三更新"幂等接口；通过悲观锁+强制索引解决并发锁争用与 MySQL 优化器错误。" data-en="<strong>Distributed reconciliation system</strong> decoupled from core banking for performance. Solved multi-sub-account consistency via local message table + eventual consistency; designed &ldquo;lock-check-update&rdquo; idempotent interfaces; resolved lock contention and MySQL optimizer errors via pessimistic locks + forced indexes."><strong>Distributed reconciliation system</strong> decoupled from core banking for performance. Solved multi-sub-account consistency via local message table + eventual consistency; designed &ldquo;lock-check-update&rdquo; idempotent interfaces; resolved lock contention and MySQL optimizer errors via pessimistic locks + forced indexes.</div>
+      <div class="proj-tags">
+        <span>Distributed Tx</span><span>Idempotent</span><span>Concurrency</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">&copy; 2026 Baoyi, Yang</div>
+
+</main>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M8 12a.5.5 0 00.5-.5V5.707l2.146 2.147a.5.5 0 00.708-.708l-3-3a.5.5 0 00-.708 0l-3 3a.5.5 0 10.708.708L7.5 5.707V11.5a.5.5 0 00.5.5z" clip-rule="evenodd"/></svg>
+</button>
+
+<script>
+(function() {
+  'use strict';
+
+  var currentLang = localStorage.getItem('lang') || 'en';
+  var langBtn = document.getElementById('lang-toggle');
+
+  function setLang(lang) {
+    currentLang = lang;
+    localStorage.setItem('lang', lang);
+    var els = document.querySelectorAll('[data-zh][data-en]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var val = el.getAttribute('data-' + lang);
+      if (!val) continue;
+      if (val.indexOf('<') !== -1 || el.tagName === 'LI' || el.tagName === 'DIV' || el.tagName === 'P') {
+        el.innerHTML = val;
+      } else {
+        el.textContent = val;
+      }
+    }
+    langBtn.textContent = lang === 'zh' ? 'EN' : '中文';
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  }
+
+  setLang(currentLang);
+
+  langBtn.addEventListener('click', function() {
+    setLang(currentLang === 'zh' ? 'en' : 'zh');
+  });
+
+  var backToTop = document.getElementById('back-to-top');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 300) {
+      backToTop.classList.add('visible');
+    } else {
+      backToTop.classList.remove('visible');
+    }
+  });
+  backToTop.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  var navLinks = document.querySelectorAll('.nav__links a');
+  for (var i = 0; i < navLinks.length; i++) {
+    navLinks[i].addEventListener('click', function(e) {
+      var href = this.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        e.preventDefault();
+        var target = document.querySelector(href);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

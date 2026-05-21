@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+      --accent: #4f46e5;
+      --accent-light: #eef2ff;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    /* ========== Floating Toolbar ========== */
+    .toolbar {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      display: flex;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .toolbar__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .toolbar__btn--primary {
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      color: #fff;
+    }
+
+    .toolbar__btn--primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(79, 70, 229, 0.3);
+    }
+
+    .toolbar__btn--danger {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+    }
+
+    .toolbar__btn--danger:hover {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    /* ========== Resume Paper ========== */
+    .resume-paper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 48px 56px;
+      max-width: 800px;
+      margin: 0 auto;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .resume-paper__name {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .resume-paper__name:focus {
+      background: var(--accent-light);
+      border-radius: 4px;
+      padding: 0 4px;
+      margin-left: -4px;
+    }
+
+    .resume-paper__role {
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 16px;
+      outline: none;
+    }
+
+    .resume-paper__role:focus {
+      background: var(--accent-light);
+      border-radius: 4px;
+      padding: 0 4px;
+      margin-left: -4px;
+    }
+
+    .resume-paper__summary {
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: var(--muted);
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      outline: none;
+    }
+
+    .resume-paper__summary:focus {
+      background: var(--accent-light);
+      border-radius: 4px;
+      padding: 4px;
+      margin-left: -4px;
+    }
+
+    /* ========== Sections ========== */
+    .resume-section {
+      margin-bottom: 24px;
+    }
+
+    .resume-section__title {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    /* ========== Experience ========== */
+    .resume-exp__item {
+      margin-bottom: 18px;
+    }
+
+    .resume-exp__item:last-child {
+      margin-bottom: 0;
+    }
+
+    .resume-exp__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .resume-exp__title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+    }
+
+    .resume-exp__title:focus {
+      background: var(--accent-light);
+      border-radius: 4px;
+      padding: 0 4px;
+      margin-left: -4px;
+    }
+
+    .resume-exp__period {
+      font-family: 'JetBrains Mono', 'SF Mono', 'Consolas', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      outline: none;
+    }
+
+    .resume-exp__company {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      outline: none;
+    }
+
+    .resume-exp__company:focus {
+      background: var(--accent-light);
+      border-radius: 4px;
+      padding: 0 4px;
+      margin-left: -4px;
+    }
+
+    .resume-exp__bullets {
+      list-style: none;
+      padding: 0;
+    }
+
+    .resume-exp__bullets li {
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--text);
+      padding-left: 16px;
+      position: relative;
+      margin-bottom: 3px;
+      outline: none;
+    }
+
+    .resume-exp__bullets li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .resume-exp__bullets li:focus {
+      background: var(--accent-light);
+      border-radius: 4px;
+      padding-left: 20px;
+    }
+
+    /* ========== Projects ========== */
+    .resume-project__item {
+      margin-bottom: 14px;
+    }
+
+    .resume-project__item:last-child {
+      margin-bottom: 0;
+    }
+
+    .resume-project__name {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+    }
+
+    .resume-project__name:focus {
+      background: var(--accent-light);
+      border-radius: 4px;
+      padding: 0 4px;
+      margin-left: -4px;
+    }
+
+    .resume-project__desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 2px;
+      outline: none;
+    }
+
+    .resume-project__desc:focus {
+      background: var(--accent-light);
+      border-radius: 4px;
+      padding: 4px;
+      margin-left: -4px;
+    }
+
+    .resume-project__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .resume-project__tag {
+      font-family: 'JetBrains Mono', 'SF Mono', 'Consolas', monospace;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    /* ========== Skills ========== */
+    .resume-skills__category {
+      margin-bottom: 10px;
+    }
+
+    .resume-skills__category:last-child {
+      margin-bottom: 0;
+    }
+
+    .resume-skills__label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text);
+      display: inline;
+      outline: none;
+    }
+
+    .resume-skills__label:focus {
+      background: var(--accent-light);
+      border-radius: 4px;
+      padding: 0 4px;
+      margin-left: -4px;
+    }
+
+    .resume-skills__items {
+      font-size: 0.875rem;
+      color: var(--muted);
+      display: inline;
+      outline: none;
+    }
+
+    .resume-skills__items:focus {
+      background: var(--accent-light);
+      border-radius: 4px;
+      padding: 0 4px;
+      margin-left: -4px;
+    }
+
+    /* ========== Education ========== */
+    .resume-edu__item {
+      margin-bottom: 8px;
+    }
+
+    .resume-edu__item:last-child {
+      margin-bottom: 0;
+    }
+
+    .resume-edu__degree {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+    }
+
+    .resume-edu__degree:focus {
+      background: var(--accent-light);
+      border-radius: 4px;
+      padding: 0 4px;
+      margin-left: -4px;
+    }
+
+    .resume-edu__school {
+      font-size: 0.875rem;
+      color: var(--muted);
+      outline: none;
+    }
+
+    .resume-edu__school:focus {
+      background: var(--accent-light);
+      border-radius: 4px;
+      padding: 0 4px;
+      margin-left: -4px;
+    }
+
+    .resume-edu__year {
+      font-family: 'JetBrains Mono', 'SF Mono', 'Consolas', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      outline: none;
+    }
+
+    /* ========== Print Styles ========== */
+    @media print {
+      body {
+        background: #fff;
+        color: #000;
+        font-size: 11pt;
+        line-height: 1.5;
+        padding: 0;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .resume-paper {
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+
+      .resume-paper__name {
+        font-size: 18pt;
+        color: #000;
+      }
+
+      .resume-paper__role {
+        color: #333;
+      }
+
+      .resume-paper__summary {
+        color: #444;
+        border-bottom-color: #ccc;
+      }
+
+      .resume-section__title {
+        color: #000;
+        border-bottom-color: #000;
+      }
+
+      .resume-exp__title,
+      .resume-project__name,
+      .resume-skills__label,
+      .resume-edu__degree {
+        color: #000;
+      }
+
+      .resume-exp__bullets li {
+        color: #333;
+      }
+
+      .resume-exp__bullets li::before {
+        background: #666;
+      }
+
+      .resume-project__tag {
+        background: #eee;
+        color: #333;
+      }
+
+      [contenteditable]:focus {
+        background: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      @page {
+        size: A4;
+        margin: 20mm 18mm 20mm 18mm;
+      }
+    }
+
+    /* ========== Responsive ========== */
+    @media (max-width: 640px) {
+      body {
+        padding: 12px;
+      }
+
+      .resume-paper {
+        padding: 28px 24px;
+      }
+
+      .toolbar {
+        top: 10px;
+        right: 10px;
+        padding: 6px 8px;
+      }
+
+      .toolbar__btn {
+        padding: 6px 10px;
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Toolbar -->
+  <div class="toolbar" id="toolbar">
+    <button class="toolbar__btn toolbar__btn--primary" onclick="window.print()">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M.5 9.5a.5.5 0 01.5.5v3.5a1 1 0 001 1h12a1 1 0 001-1V10a.5.5 0 011 0v3.5a2 2 0 01-2 2H2a2 2 0 01-2-2V10a.5.5 0 01.5-.5zm4-4a.5.5 0 01.707 0L8 8.293l2.793-2.793a.5.5 0 01.707.707l-3.146 3.146a.5.5 0 01-.708 0L4.5 6.207A.5.5 0 014.5 5.5z"/></svg>
+      Export PDF
+    </button>
+    <button class="toolbar__btn toolbar__btn--danger" onclick="resetResume()">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M8 3a5 5 0 11-3.536 1.464A.5.5 0 003.757 2.757 7 7 0 1010.5 2.083V1.5a.5.5 0 00-1 0v2a.5.5 0 00.5.5h2a.5.5 0 000-1h-.846A5.978 5.978 0 008 3z" clip-rule="evenodd"/></svg>
+      Reset
+    </button>
+  </div>
+
+  <!-- Resume Content -->
+  <div class="resume-paper" id="resume-paper"></div>
+
+  <script>
+  (function() {
+    'use strict';
+
+    var RESUME_DATA = __RESUME_DATA__;
+
+    var originalData = JSON.parse(JSON.stringify(RESUME_DATA));
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;')
+        .replace(/\n/g, '<br>');
+    }
+
+    function renderResume(data) {
+      var html = '';
+
+      // Name & Role
+      html += '<div class="resume-paper__name" contenteditable="true">' + escapeHtml(data.name || '') + '</div>';
+      html += '<div class="resume-paper__role" contenteditable="true">' + escapeHtml(data.role || '') + '</div>';
+
+      // Summary
+      if (data.summary) {
+        html += '<div class="resume-paper__summary" contenteditable="true">' + escapeHtml(data.summary) + '</div>';
+      }
+
+      // Experience
+      if (data.experience && data.experience.length) {
+        html += '<div class="resume-section">';
+        html += '<div class="resume-section__title">Work Experience</div>';
+        for (var i = 0; i < data.experience.length; i++) {
+          var exp = data.experience[i];
+          html += '<div class="resume-exp__item">';
+          html += '<div class="resume-exp__header">';
+          html += '<div class="resume-exp__title" contenteditable="true">' + escapeHtml(exp.title || '') + '</div>';
+          html += '<div class="resume-exp__period" contenteditable="true">' + escapeHtml(exp.period || '') + '</div>';
+          html += '</div>';
+          html += '<div class="resume-exp__company" contenteditable="true">' + escapeHtml(exp.company || '') + '</div>';
+          if (exp.bullets && exp.bullets.length) {
+            html += '<ul class="resume-exp__bullets">';
+            for (var j = 0; j < exp.bullets.length; j++) {
+              html += '<li contenteditable="true">' + escapeHtml(exp.bullets[j]) + '</li>';
+            }
+            html += '</ul>';
+          }
+          html += '</div>';
+        }
+        html += '</div>';
+      }
+
+      // Projects
+      if (data.projects && data.projects.length) {
+        html += '<div class="resume-section">';
+        html += '<div class="resume-section__title">Projects</div>';
+        for (var i = 0; i < data.projects.length; i++) {
+          var proj = data.projects[i];
+          html += '<div class="resume-project__item">';
+          html += '<div class="resume-project__name" contenteditable="true">' + escapeHtml(proj.name || '') + '</div>';
+          html += '<div class="resume-project__desc" contenteditable="true">' + escapeHtml(proj.description || '') + '</div>';
+          if (proj.tags && proj.tags.length) {
+            html += '<div class="resume-project__tags">';
+            for (var j = 0; j < proj.tags.length; j++) {
+              html += '<span class="resume-project__tag">' + escapeHtml(proj.tags[j]) + '</span>';
+            }
+            html += '</div>';
+          }
+          html += '</div>';
+        }
+        html += '</div>';
+      }
+
+      // Skills
+      if (data.skills && typeof data.skills === 'object') {
+        html += '<div class="resume-section">';
+        html += '<div class="resume-section__title">Skills</div>';
+        var categories = Object.keys(data.skills);
+        for (var i = 0; i < categories.length; i++) {
+          var cat = categories[i];
+          var items = data.skills[cat];
+          html += '<div class="resume-skills__category">';
+          html += '<span class="resume-skills__label" contenteditable="true">' + escapeHtml(cat) + ':</span> ';
+          html += '<span class="resume-skills__items" contenteditable="true">' + escapeHtml(Array.isArray(items) ? items.join(', ') : String(items)) + '</span>';
+          html += '</div>';
+        }
+        html += '</div>';
+      }
+
+      // Education
+      if (data.education && data.education.length) {
+        html += '<div class="resume-section">';
+        html += '<div class="resume-section__title">Education</div>';
+        for (var i = 0; i < data.education.length; i++) {
+          var edu = data.education[i];
+          html += '<div class="resume-edu__item">';
+          html += '<span class="resume-edu__degree" contenteditable="true">' + escapeHtml(edu.degree || '') + '</span>';
+          html += ' <span class="resume-edu__school" contenteditable="true">' + escapeHtml(edu.school || '') + '</span>';
+          if (edu.year) {
+            html += ' <span class="resume-edu__year" contenteditable="true">' + escapeHtml(edu.year) + '</span>';
+          }
+          html += '</div>';
+        }
+        html += '</div>';
+      }
+
+      document.getElementById('resume-paper').innerHTML = html;
+    }
+
+    window.resetResume = function() {
+      renderResume(originalData);
+    };
+
+    renderResume(RESUME_DATA);
+  })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "resume-skill",
+  "version": "1.0.0",
+  "description": "Claude Code Skill: AI-powered JD-targeted resume generator",
+  "main": "generate.js",
+  "scripts": {
+    "generate": "node generate.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest",
+    "dotenv": "^16.4.5"
+  }
+}

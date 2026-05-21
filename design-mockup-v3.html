@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baoyi Yang - AI Engineer Portfolio - V3 Design Mockup</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, 'Segoe UI', sans-serif; background: #f0f0f0; color: #333; padding: 20px; }
+
+  .page-title { text-align: center; font-size: 24px; font-weight: 700; margin: 20px 0 8px; color: #1a1a1a; }
+  .page-subtitle { text-align: center; font-size: 14px; color: #888; margin-bottom: 32px; }
+
+  .mockup-container {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 1800px;
+    margin: 0 auto;
+  }
+
+  .mockup-wrapper { flex-shrink: 0; }
+  .mockup-label {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .mockup-frame {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    overflow: hidden;
+    width: 1060px;
+    max-height: 95vh;
+    overflow-y: auto;
+  }
+  .mockup-frame .browser-bar {
+    background: #e8e8e8;
+    padding: 8px 12px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .mockup-frame .browser-bar .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .mockup-frame .browser-bar .dot.red { background: #ff5f57; }
+  .mockup-frame .browser-bar .dot.yellow { background: #febc2e; }
+  .mockup-frame .browser-bar .dot.green { background: #28c840; }
+  .mockup-frame .browser-bar .url {
+    flex: 1;
+    margin-left: 8px;
+    background: #fff;
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 11px;
+    color: #666;
+  }
+  .mockup-frame .browser-bar .lang-toggle {
+    font-size: 11px;
+    padding: 2px 10px;
+    border: 1px solid #2563eb;
+    color: #2563eb;
+    border-radius: 12px;
+    background: transparent;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .page-content {
+    padding: 56px 60px;
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.75;
+    color: #1a1a1a;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header { display: flex; align-items: center; gap: 24px; margin-bottom: 8px; }
+  .avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #e5e5e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: #888;
+    flex-shrink: 0;
+  }
+  .header-text .name {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #1a1a1a;
+    line-height: 1.2;
+  }
+  .header-text .role {
+    font-size: 16px;
+    color: #666;
+    font-family: system-ui, sans-serif;
+    margin-top: 2px;
+  }
+  .links {
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    margin-top: 16px;
+    margin-bottom: 36px;
+    display: flex;
+    gap: 16px;
+  }
+  .links a {
+    color: #2563eb;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .links a:hover { border-bottom-color: #2563eb; }
+
+  /* Sections */
+  .divider {
+    border: none;
+    border-top: 1px solid #e5e5e5;
+    margin: 32px 0;
+  }
+  .section-title {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #2563eb;
+    margin-bottom: 18px;
+    font-family: system-ui, sans-serif;
+  }
+  .about-text {
+    font-size: 15px;
+    color: #333;
+    line-height: 1.8;
+  }
+
+  /* Education */
+  .edu-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+  .edu-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    background: #eef2ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .edu-info .edu-degree {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+  .edu-info .edu-school {
+    font-size: 14px;
+    color: #555;
+    font-family: system-ui, sans-serif;
+  }
+  .edu-info .edu-highlight {
+    font-size: 13px;
+    color: #666;
+    font-family: system-ui, sans-serif;
+    font-style: italic;
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  /* Experience */
+  .exp-item { margin-bottom: 24px; }
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+  }
+  .exp-role {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+  .exp-date {
+    font-size: 13px;
+    color: #888;
+    font-family: system-ui, sans-serif;
+    white-space: nowrap;
+  }
+  .exp-company {
+    font-size: 14px;
+    color: #2563eb;
+    margin-bottom: 8px;
+  }
+  .exp-desc {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.65;
+    font-family: system-ui, sans-serif;
+    list-style: none;
+    padding: 0;
+  }
+  .exp-desc li {
+    margin-bottom: 6px;
+    padding-left: 16px;
+    position: relative;
+  }
+  .exp-desc li::before {
+    content: "\2022";
+    position: absolute;
+    left: 0;
+    color: #2563eb;
+  }
+  .exp-desc li strong {
+    color: #1a1a1a;
+    font-weight: 600;
+  }
+
+  /* Projects */
+  .project-item {
+    margin-bottom: 16px;
+    padding: 18px 20px;
+    background: #fafafa;
+    border-radius: 6px;
+    border-left: 3px solid #2563eb;
+  }
+  .proj-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+  }
+  .proj-desc {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.65;
+    font-family: system-ui, sans-serif;
+  }
+  .proj-desc strong {
+    color: #1a1a1a;
+    font-weight: 600;
+  }
+  .proj-tags {
+    margin-top: 10px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .proj-tags span {
+    font-size: 11px;
+    padding: 2px 8px;
+    background: #eef2ff;
+    color: #2563eb;
+    border-radius: 3px;
+    font-family: system-ui, sans-serif;
+  }
+
+  /* Skills */
+  .skills-group { margin-bottom: 14px; }
+  .skill-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 4px;
+    font-family: system-ui, sans-serif;
+  }
+  .skill-items {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.7;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e5e5;
+    text-align: center;
+    font-size: 12px;
+    color: #aaa;
+    font-family: system-ui, sans-serif;
+  }
+
+  /* Mobile mockup */
+  .mobile-frame {
+    width: 375px;
+    border-radius: 24px;
+    border: 3px solid #333;
+    background: #fff;
+    overflow: hidden;
+    max-height: 95vh;
+    overflow-y: auto;
+  }
+  .mobile-frame .notch {
+    width: 120px;
+    height: 24px;
+    background: #333;
+    border-radius: 0 0 14px 14px;
+    margin: 0 auto;
+  }
+  .mobile-frame .page-content {
+    padding: 24px 20px;
+  }
+  .mobile-frame .header { flex-direction: column; text-align: center; gap: 12px; }
+  .mobile-frame .avatar { width: 64px; height: 64px; font-size: 20px; }
+  .mobile-frame .name { font-size: 22px !important; }
+  .mobile-frame .role { font-size: 14px !important; }
+  .mobile-frame .links { justify-content: center; }
+  .mobile-frame .section-title { font-size: 12px !important; }
+  .mobile-frame .about-text { font-size: 13px !important; }
+  .mobile-frame .exp-role { font-size: 13px !important; }
+  .mobile-frame .exp-desc { font-size: 12px !important; }
+  .mobile-frame .project-item { padding: 12px !important; }
+  .mobile-frame .proj-name { font-size: 13px !important; }
+  .mobile-frame .proj-desc { font-size: 11px !important; }
+  .mobile-frame .edu-degree { font-size: 13px !important; }
+  .mobile-frame .edu-school { font-size: 12px !important; }
+  .mobile-frame .edu-highlight { font-size: 11px !important; }
+  .mobile-frame .skill-items { font-size: 12px !important; }
+  .mobile-frame .divider { margin: 20px 0 !important; }
+
+  /* Annotation panel */
+  .annotation {
+    width: 320px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    padding: 24px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #333;
+    max-height: 95vh;
+    overflow-y: auto;
+    position: sticky;
+    top: 20px;
+    align-self: flex-start;
+  }
+  .annotation h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #1a1a1a;
+    border-bottom: 2px solid #2563eb;
+    padding-bottom: 8px;
+  }
+  .annotation h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2563eb;
+    margin-top: 14px;
+    margin-bottom: 4px;
+  }
+  .annotation ul { margin-left: 16px; }
+  .annotation li { margin-bottom: 3px; }
+  .annotation .swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    vertical-align: middle;
+    margin-right: 4px;
+    border: 1px solid #ddd;
+  }
+  .annotation .badge {
+    display: inline-block;
+    font-size: 10px;
+    padding: 1px 6px;
+    background: #eef2ff;
+    color: #2563eb;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-title">V3 Academic Minimal — Detailed Mockup</div>
+<div class="page-subtitle">Content: AI-focused, real projects only · Width: 960px · i18n: ZH/EN toggle · Avatar + School logos</div>
+
+<div class="mockup-container">
+
+  <!-- ===== Desktop: Chinese Version ===== -->
+  <div class="mockup-wrapper">
+    <div class="mockup-label">Desktop — 中文版 (默认)</div>
+    <div class="mockup-frame">
+      <div class="browser-bar">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+        <div class="url">baoyiyang-ai.github.io</div>
+        <div class="lang-toggle">EN</div>
+      </div>
+      <div class="page-content">
+
+        <div class="header">
+          <div class="avatar">BY</div>
+          <div class="header-text">
+            <div class="name">杨宝怡 Baoyi, Yang</div>
+            <div class="role">AI 工程师</div>
+          </div>
+        </div>
+        <div class="links">
+          <a href="#">GitHub</a>
+          <a href="#">Email</a>
+          <a href="#">LinkedIn</a>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-title">关于</div>
+        <div class="about-text">
+          AI 工程师，6年后端开发经验，深耕大模型应用开发。从 0 到 1 构建了企业级多智能体平台，采用 Orchestrator+Pipeline+MCP 架构，服务于银行信贷分析，实现自动化报告生成。评估 Spring AI 和 LangChain 等编排框架进行技术选型。在 Agent 编排、RAG 知识库增强、Prompt 工程与幻觉治理、分布式并发控制等领域有深入实战经验。带领 5 人跨部门技术小组。目前在广东工业大学攻读计算机技术硕士学位。
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-title">教育背景</div>
+        <div class="edu-item">
+          <div class="edu-logo">GDUT</div>
+          <div class="edu-info">
+            <div class="edu-degree">计算机技术 硕士</div>
+            <div class="edu-school">广东工业大学 · 2024 - 至今</div>
+            <div class="edu-highlight">申请人工智能领域专利一项，撰写知识图谱+深度学习论文一篇；将机器学习与数据挖掘理论结合实践，先引入 OpenAI API 落地企业科创 AI 问答功能，后统筹搭建多智能体 LLM Agent 平台实现产品智能化升级</div>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-logo">GDFC</div>
+          <div class="edu-info">
+            <div class="edu-degree">计算机科学与技术 学士</div>
+            <div class="edu-school">广东金融学院 · 2020</div>
+            <div class="edu-highlight">国家励志奖学金（校级 top 1%）、优秀先进个人（校级 top 2%）、三好学生</div>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-title">工作经历</div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-role">中级工程师 · AI 应用</span>
+            <span class="exp-date">2023 - 至今</span>
+          </div>
+          <div class="exp-company">中知数通（北京）信息技术有限公司</div>
+          <ul class="exp-desc">
+            <li><strong>多智能体平台</strong>：从 0 到 1 搭建 Orchestrator+Pipeline+MCP 架构，驱动 zindus & zregion 智能体实现四维并行调研、深度分析、自动报告生成，将数周人工调研压缩至 1-2 小时</li>
+            <li><strong>团队管理</strong>：带领 5 人跨部门技术小组，协调产品+业务+数据团队，完成银行信贷分析项目交付</li>
+            <li><strong>RAG 与 Prompt 工程</strong>：设计 RAG 企业-行业匹配方案，优化检索准确率；实现 Prompt 工程与幻觉治理，保障结构化输出质量</li>
+            <li><strong>分布式并发</strong>：使用 Redis Lua 原子脚本解决高并发场景，保障并发访问下的数据一致性</li>
+            <li><strong>技术能力评估系统</strong>：服务 4 家银行客户，覆盖贷款审批、风险追踪、企业 AI 问答；构建 ES 异步导出支持 10K+ 条记录，性能提升 30%</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-role">后端工程师</span>
+            <span class="exp-date">2020 - 2022</span>
+          </div>
+          <div class="exp-company">深圳前海微众银行股份有限公司</div>
+          <ul class="exp-desc">
+            <li><strong>核心存款系统</strong>：开发千万级账户核心存款系统，保障分布式一致性，处理高并发交易</li>
+            <li><strong>反洗钱工具</strong>：构建反洗钱自动化工具，减少 50% 工时和 70% 人力，被评为部门级优化亮点</li>
+          </ul>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-title">项目</div>
+
+        <div class="project-item">
+          <div class="proj-name">多智能体智能平台</div>
+          <div class="proj-desc"><strong>Orchestrator+Pipeline+MCP 架构</strong>，驱动 zindus & zregion 智能体实现四维并行调研、深度分析、自动报告生成。评估 Spring AI 和 LangChain 等编排框架后采用 MCP 架构以实现更高扩展性。将数周人工调研压缩至 1-2 小时。支持多轮对话、结构化输出、人机协同审核。</div>
+          <div class="proj-tags">
+            <span>Agent</span><span>MCP</span><span>Spring AI</span><span>LangChain</span><span>RAG</span><span>Prompt 工程</span>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="proj-name">核心存款系统</div>
+          <div class="proj-desc"><strong>分布式核心存款系统</strong>，日交易流水超 5000 万，涵盖账户管理、会计核算等核心业务。独立负责保证金、凭证、会计记账模块；设计跳批工具减少 60% 人工操作；排查分布式事务异常、热点账户余额更新异常及慢 SQL 优化。</div>
+          <div class="proj-tags">
+            <span>分布式系统</span><span>高并发</span><span>SQL 优化</span>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="proj-name">技术能力评估系统</div>
+          <div class="proj-desc"><strong>企业评估平台</strong>，服务 4 家银行客户，覆盖贷款审批、风险追踪、企业 AI 问答。构建 ES 异步导出支持 10K+ 条记录，性能提升 30%。设计复杂多表查询 SQL 优化方案。</div>
+          <div class="proj-tags">
+            <span>ElasticSearch</span><span>AI 问答</span><span>SQL 优化</span>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="proj-name">组合交易批量文件系统</div>
+          <div class="proj-desc"><strong>分布式对账文件系统</strong>，从核心系统解耦以提升性能。采用本地消息表+最终一致性方案解决多子账户对账文件抽取的分布式事务一致性问题；设计"一锁二判三更新"幂等接口；优化任务重试策略解决并发争用阻塞问题。</div>
+          <div class="proj-tags">
+            <span>分布式事务</span><span>幂等</span><span>并发控制</span>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-title">技能</div>
+        <div class="skills-group">
+          <div class="skill-label">AI / ML</div>
+          <div class="skill-items">大模型 · Agent 编排 · RAG · Prompt 工程 · MCP/A2A · LangChain · Spring AI</div>
+        </div>
+        <div class="skills-group">
+          <div class="skill-label">编程语言</div>
+          <div class="skill-items">Python · Java · SQL</div>
+        </div>
+        <div class="skills-group">
+          <div class="skill-label">框架与工具</div>
+          <div class="skill-items">Spring Cloud Alibaba · FastAPI · ElasticSearch · Redis · Docker · Git</div>
+        </div>
+        <div class="skills-group">
+          <div class="skill-label">系统设计</div>
+          <div class="skill-items">分布式系统 · 高并发 · 微服务</div>
+        </div>
+
+        <div class="footer">&copy; 2026 Baoyi, Yang</div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Desktop: English Version ===== -->
+  <div class="mockup-wrapper">
+    <div class="mockup-label">Desktop — English Version</div>
+    <div class="mockup-frame">
+      <div class="browser-bar">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+        <div class="url">baoyiyang-ai.github.io</div>
+        <div class="lang-toggle">中文</div>
+      </div>
+      <div class="page-content">
+
+        <div class="header">
+          <div class="avatar">BY</div>
+          <div class="header-text">
+            <div class="name">Baoyi, Yang</div>
+            <div class="role">AI Engineer</div>
+          </div>
+        </div>
+        <div class="links">
+          <a href="#">GitHub</a>
+          <a href="#">Email</a>
+          <a href="#">LinkedIn</a>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-title">About</div>
+        <div class="about-text">
+          AI Engineer with 6 years of backend experience and deep expertise in LLM application development. From 0-to-1 built an enterprise multi-agent platform using Orchestrator+Pipeline+MCP architecture, serving bank credit analysis with automated report generation. Evaluated Spring AI and LangChain frameworks for agent orchestration. Hands-on experience in Agent orchestration, RAG-augmented knowledge bases, Prompt engineering with hallucination control, and distributed concurrency. Led a 5-person cross-functional team. Currently pursuing MSc in Computer Technology at Guangdong University of Technology.
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-title">Education</div>
+        <div class="edu-item">
+          <div class="edu-logo">GDUT</div>
+          <div class="edu-info">
+            <div class="edu-degree">M.Sc. in Computer Technology</div>
+            <div class="edu-school">Guangdong University of Technology · 2024 - Present</div>
+            <div class="edu-highlight">Applied patent in AI; published paper on knowledge graph + deep learning; integrated ML theory into practice — first introduced OpenAI API for enterprise AI Q&A, then orchestrated multi-agent LLM platform for intelligent product upgrade</div>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-logo">GDFC</div>
+          <div class="edu-info">
+            <div class="edu-degree">B.Sc. in Computer Science & Technology</div>
+            <div class="edu-school">Guangdong University of Finance · 2020</div>
+            <div class="edu-highlight">National Endeavor Scholarship (top 1%), Outstanding Individual (top 2%), Merit Student</div>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-title">Experience</div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-role">Mid-level Engineer · AI Applications</span>
+            <span class="exp-date">2023 - Present</span>
+          </div>
+          <div class="exp-company">Zhongzhi Shutong (Beijing) Info Tech</div>
+          <ul class="exp-desc">
+            <li><strong>Multi-Agent Platform</strong>: From 0-to-1 built Orchestrator+Pipeline+MCP architecture, driving zindus & zregion agents for 4-dim parallel research, deep analysis, and automated report generation. Compresses weeks of manual research into 1-2 hours</li>
+            <li><strong>Team Leadership</strong>: Led 5-person cross-department team, coordinated product + business + data teams for bank credit analysis delivery</li>
+            <li><strong>RAG & Prompt Engineering</strong>: Designed RAG-based enterprise-industry matching with optimized retrieval accuracy; implemented Prompt engineering with hallucination control and structured output</li>
+            <li><strong>Distributed Concurrency</strong>: Solved high-concurrency scenarios with Redis Lua atomic scripts, ensuring data consistency under concurrent access</li>
+            <li><strong>Tech Capability Assessment</strong>: Serves 4 bank clients for loan approval, risk tracking, and enterprise AI Q&A. Built ES-based async export supporting 10K+ records, 30% performance improvement</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-role">Backend Engineer</span>
+            <span class="exp-date">2020 - 2022</span>
+          </div>
+          <div class="exp-company">WeBank (Shenzhen Qianhai)</div>
+          <ul class="exp-desc">
+            <li><strong>Core Deposit System</strong>: Developed core deposit system for 10M+ accounts with distributed consistency guarantees, handling high-concurrency transactions</li>
+            <li><strong>Anti-Money-Laundering Tool</strong>: Built AML automation tool that reduced 50% work hours and 70% manpower, recognized as department-level optimization highlight</li>
+          </ul>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-title">Projects</div>
+
+        <div class="project-item">
+          <div class="proj-name">Multi-Agent Intelligence Platform</div>
+          <div class="proj-desc"><strong>Orchestrator+Pipeline+MCP architecture</strong> driving zindus & zregion agents for 4-dim parallel research, deep analysis, and automated report generation. Evaluated Spring AI and LangChain as orchestration frameworks before adopting MCP-based architecture for greater extensibility. Compresses weeks of manual research into 1-2 hours. Supports multi-round dialogue, structured output, and human-in-the-loop review.</div>
+          <div class="proj-tags">
+            <span>Agent</span><span>MCP</span><span>Spring AI</span><span>LangChain</span><span>RAG</span><span>Prompt Eng.</span>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="proj-name">Core Deposit System</div>
+          <div class="proj-desc"><strong>Distributed core banking system</strong> handling 50M+ daily transactions across account management, accounting, and reconciliation. Independently developed margin, voucher, and accounting modules; designed batch-jump tool reducing manual ops by 60%; resolved distributed transaction anomalies, hot-account balance errors, and slow SQL for stable batch processing.</div>
+          <div class="proj-tags">
+            <span>Distributed Systems</span><span>High Concurrency</span><span>SQL Optim.</span>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="proj-name">Tech Capability Assessment System</div>
+          <div class="proj-desc"><strong>Enterprise assessment platform</strong> serving 4 bank clients for loan approval, risk tracking, and enterprise AI Q&A. Built ES-based async export supporting 10K+ records with 30% performance improvement. Designed SQL optimization for complex multi-table queries.</div>
+          <div class="proj-tags">
+            <span>ElasticSearch</span><span>AI Q&A</span><span>SQL Optim.</span>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="proj-name">Batch File Reconciliation System</div>
+          <div class="proj-desc"><strong>Distributed transaction reconciliation system</strong> decoupled from core banking to improve performance. Solved multi-sub-account file extraction consistency via local message table + eventual consistency; designed idempotent interfaces with "lock-check-update" pattern; optimized retry strategies to prevent concurrent task starvation.</div>
+          <div class="proj-tags">
+            <span>Distributed Tx</span><span>Idempotent</span><span>Concurrency</span>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-title">Skills</div>
+        <div class="skills-group">
+          <div class="skill-label">AI / ML</div>
+          <div class="skill-items">LLM · Agent Orchestration · RAG · Prompt Engineering · MCP/A2A · LangChain · Spring AI</div>
+        </div>
+        <div class="skills-group">
+          <div class="skill-label">Languages</div>
+          <div class="skill-items">Python · Java · SQL</div>
+        </div>
+        <div class="skills-group">
+          <div class="skill-label">Frameworks & Tools</div>
+          <div class="skill-items">Spring Cloud Alibaba · FastAPI · ElasticSearch · Redis · Docker · Git</div>
+        </div>
+        <div class="skills-group">
+          <div class="skill-label">System Design</div>
+          <div class="skill-items">Distributed Systems · High Concurrency · Microservices</div>
+        </div>
+
+        <div class="footer">&copy; 2026 Baoyi, Yang</div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Mobile: Chinese Version ===== -->
+  <div class="mockup-wrapper">
+    <div class="mockup-label">Mobile — 中文版</div>
+    <div class="mobile-frame">
+      <div class="notch"></div>
+      <div class="page-content">
+        <div class="header">
+          <div class="avatar">BY</div>
+          <div class="header-text">
+            <div class="name">杨宝怡 Baoyi, Yang</div>
+            <div class="role">AI 工程师</div>
+          </div>
+        </div>
+        <div class="links" style="justify-content:center;">
+          <a href="#">GitHub</a>
+          <a href="#">Email</a>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-title">关于</div>
+        <div class="about-text">AI 工程师，6年后端开发经验，深耕大模型应用开发。从 0 到 1 构建了企业级多智能体平台，采用 Orchestrator+Pipeline+MCP 架构，服务于银行信贷分析。</div>
+
+        <hr class="divider">
+
+        <div class="section-title">教育背景</div>
+        <div class="edu-item">
+          <div class="edu-logo" style="width:24px;height:24px;font-size:10px;">GDUT</div>
+          <div class="edu-info">
+            <div class="edu-degree">计算机技术 硕士</div>
+            <div class="edu-school">广东工业大学 · 2024 - 至今</div>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-logo" style="width:24px;height:24px;font-size:10px;">GDFC</div>
+          <div class="edu-info">
+            <div class="edu-degree">计算机科学与技术 学士</div>
+            <div class="edu-school">广东金融学院 · 2020</div>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-title">工作经历</div>
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-role">中级工程师 · AI 应用</span>
+          </div>
+          <div class="exp-company">中知数通</div>
+          <ul class="exp-desc">
+            <li><strong>多智能体平台</strong>：Orchestrator+Pipeline+MCP 架构，将数周调研压缩至 1-2 小时</li>
+            <li><strong>RAG 与 Prompt</strong>：企业-行业匹配，幻觉治理，结构化输出</li>
+            <li><strong>技术评估系统</strong>：4 家银行客户，ES 异步导出，性能提升 30%</li>
+          </ul>
+        </div>
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-role">后端工程师</span>
+          </div>
+          <div class="exp-company">微众银行</div>
+          <ul class="exp-desc">
+            <li>千万级账户核心存款系统</li>
+            <li>反洗钱工具，减少 50% 工时</li>
+          </ul>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-title">项目</div>
+        <div class="project-item">
+          <div class="proj-name">多智能体智能平台</div>
+          <div class="proj-desc">Orchestrator+Pipeline+MCP，四维并行调研与自动报告</div>
+          <div class="proj-tags"><span>Agent</span><span>MCP</span><span>RAG</span></div>
+        </div>
+        <div class="project-item">
+          <div class="proj-name">核心存款系统</div>
+          <div class="proj-desc">分布式核心存款系统，日交易 5000 万+</div>
+          <div class="proj-tags"><span>分布式</span><span>高并发</span></div>
+        </div>
+        <div class="project-item">
+          <div class="proj-name">组合交易批量文件系统</div>
+          <div class="proj-desc">分布式对账文件系统，本地消息表+最终一致性</div>
+          <div class="proj-tags"><span>分布式事务</span><span>幂等</span></div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-title">技能</div>
+        <div class="skills-group">
+          <div class="skill-label">AI / ML</div>
+          <div class="skill-items">大模型 · Agent · RAG · Prompt · MCP/A2A · LangChain · Spring AI</div>
+        </div>
+
+        <div class="footer">&copy; 2026 Baoyi, Yang</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Annotation Panel ===== -->
+  <div class="annotation">
+    <h2>Design Spec v3</h2>
+
+    <h3>Color Palette</h3>
+    <ul>
+      <li><span class="swatch" style="background:#1a1a1a;"></span> Primary text: #1a1a1a</li>
+      <li><span class="swatch" style="background:#555;"></span> Secondary text: #555</li>
+      <li><span class="swatch" style="background:#888;"></span> Tertiary: #888</li>
+      <li><span class="swatch" style="background:#2563eb;"></span> Accent: #2563eb</li>
+      <li><span class="swatch" style="background:#eef2ff;"></span> Tag bg: #eef2ff</li>
+      <li><span class="swatch" style="background:#fafafa;"></span> Card bg: #fafafa</li>
+      <li><span class="swatch" style="background:#e5e5e5;"></span> Divider: #e5e5e5</li>
+    </ul>
+
+    <h3>Typography</h3>
+    <ul>
+      <li>Body: Georgia, serif, 15px, 1.75</li>
+      <li>UI: system-ui, sans-serif</li>
+      <li>Name: 28px bold</li>
+      <li>Section: 14px uppercase, accent</li>
+      <li>Bullet lead-in: bold #1a1a1a</li>
+    </ul>
+
+    <h3>Layout</h3>
+    <ul>
+      <li>Max-width: 960px</li>
+      <li>Avatar: 80px circle</li>
+      <li>School logo: 32px inline</li>
+      <li>Project card: left border 3px</li>
+    </ul>
+
+    <h3>i18n</h3>
+    <ul>
+      <li>Default: Chinese (ZH)</li>
+      <li>Toggle: top-right pill button</li>
+      <li>Method: data-en / data-zh</li>
+      <li>Persist: localStorage</li>
+    </ul>
+
+    <h3>Projects (Real Only)</h3>
+    <ul>
+      <li><span class="badge">P1</span> Multi-Agent Platform (Zhongzhi)</li>
+      <li><span class="badge">P2</span> Core Deposit System (WeBank)</li>
+      <li><span class="badge">P3</span> Tech Assessment System (Zhongzhi)</li>
+      <li><span class="badge">P4</span> Batch File Reconciliation (WeBank)</li>
+    </ul>
+
+    <h3>Privacy</h3>
+    <ul>
+      <li>No phone number</li>
+      <li>No age / birth year</li>
+      <li>BSc shows graduation year only</li>
+    </ul>
+  </div>
+
+</div>
+
+</body>
+</html>

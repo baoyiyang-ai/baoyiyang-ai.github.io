@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baoyi Yang - AI Engineer Portfolio - Design Mockup</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; background: #f5f5f5; color: #333; }
+
+  .mockup-container { display: flex; gap: 40px; padding: 40px; max-width: 1400px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+
+  .mockup-frame {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+    overflow: hidden;
+    width: 420px;
+    min-height: 900px;
+  }
+  .mockup-frame .browser-bar {
+    background: #e8e8e8;
+    padding: 8px 12px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .mockup-frame .browser-bar .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .mockup-frame .browser-bar .dot.red { background: #ff5f57; }
+  .mockup-frame .browser-bar .dot.yellow { background: #febc2e; }
+  .mockup-frame .browser-bar .dot.green { background: #28c840; }
+  .mockup-frame .browser-bar .url {
+    flex: 1;
+    margin-left: 8px;
+    background: #fff;
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 11px;
+    color: #666;
+  }
+
+  .page-content {
+    padding: 48px 40px;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    line-height: 1.7;
+    color: #1a1a1a;
+  }
+
+  /* --- Design A: Academic Minimal --- */
+  .design-a .name {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+    color: #1a1a1a;
+  }
+  .design-a .title {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 16px;
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+  }
+  .design-a .links {
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 13px;
+    margin-bottom: 32px;
+    display: flex;
+    gap: 16px;
+  }
+  .design-a .links a {
+    color: #2563eb;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .design-a .links a:hover { border-bottom-color: #2563eb; }
+
+  .design-a .divider {
+    border: none;
+    border-top: 1px solid #e5e5e5;
+    margin: 28px 0;
+  }
+
+  .design-a .section-title {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #2563eb;
+    margin-bottom: 16px;
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  .design-a .about-text {
+    font-size: 15px;
+    color: #333;
+    line-height: 1.75;
+    max-width: 100%;
+  }
+
+  .design-a .edu-item {
+    margin-bottom: 12px;
+  }
+  .design-a .edu-item .edu-degree {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+  .design-a .edu-item .edu-school {
+    font-size: 14px;
+    color: #555;
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+  }
+  .design-a .edu-item .edu-year {
+    font-size: 13px;
+    color: #888;
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  .design-a .exp-item {
+    margin-bottom: 20px;
+  }
+  .design-a .exp-item .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+  }
+  .design-a .exp-item .exp-role {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+  .design-a .exp-item .exp-date {
+    font-size: 13px;
+    color: #888;
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    white-space: nowrap;
+  }
+  .design-a .exp-item .exp-company {
+    font-size: 14px;
+    color: #2563eb;
+    margin-bottom: 6px;
+  }
+  .design-a .exp-item .exp-desc {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.6;
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+  }
+  .design-a .exp-item .exp-desc li {
+    margin-left: 16px;
+    margin-bottom: 2px;
+  }
+
+  .design-a .project-item {
+    margin-bottom: 16px;
+    padding: 16px;
+    background: #fafafa;
+    border-radius: 6px;
+    border-left: 3px solid #2563eb;
+  }
+  .design-a .project-item .proj-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+  }
+  .design-a .project-item .proj-desc {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+  }
+  .design-a .project-item .proj-tags {
+    margin-top: 8px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .design-a .project-item .proj-tags span {
+    font-size: 11px;
+    padding: 2px 8px;
+    background: #eef2ff;
+    color: #2563eb;
+    border-radius: 3px;
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  .design-a .skills-group {
+    margin-bottom: 12px;
+  }
+  .design-a .skills-group .skill-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 4px;
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+  }
+  .design-a .skills-group .skill-items {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.7;
+  }
+
+  /* --- Annotation styles --- */
+  .annotation {
+    position: fixed;
+    right: 40px;
+    top: 40px;
+    width: 320px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+    padding: 24px;
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #333;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .annotation h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #1a1a1a;
+    border-bottom: 2px solid #2563eb;
+    padding-bottom: 8px;
+  }
+  .annotation h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2563eb;
+    margin-top: 12px;
+    margin-bottom: 4px;
+  }
+  .annotation ul { margin-left: 16px; }
+  .annotation li { margin-bottom: 4px; }
+  .annotation .color-swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin-right: 4px;
+    border: 1px solid #ddd;
+  }
+
+  /* Mobile mockup */
+  .mobile-frame {
+    width: 280px;
+    min-height: 700px;
+    border-radius: 24px;
+    border: 3px solid #333;
+    background: #fff;
+    overflow: hidden;
+  }
+  .mobile-frame .notch {
+    width: 100px;
+    height: 20px;
+    background: #333;
+    border-radius: 0 0 12px 12px;
+    margin: 0 auto;
+  }
+  .mobile-frame .page-content {
+    padding: 24px 20px;
+    font-size: 13px;
+  }
+  .mobile-frame .name { font-size: 22px !important; }
+  .mobile-frame .title { font-size: 13px !important; }
+  .mobile-frame .section-title { font-size: 11px !important; }
+  .mobile-frame .exp-item .exp-role { font-size: 13px !important; }
+  .mobile-frame .exp-item .exp-desc { font-size: 12px !important; }
+  .mobile-frame .project-item { padding: 10px !important; }
+  .mobile-frame .project-item .proj-name { font-size: 13px !important; }
+  .mobile-frame .project-item .proj-desc { font-size: 11px !important; }
+
+  .label {
+    text-align: center;
+    font-family: -apple-system, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #666;
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="mockup-container">
+
+  <!-- Desktop Mockup -->
+  <div>
+    <div class="mockup-frame">
+      <div class="browser-bar">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+        <div class="url">baoyiyang-ai.github.io</div>
+      </div>
+      <div class="page-content design-a">
+
+        <div class="name">Baoyi, Yang</div>
+        <div class="title">AI Engineer</div>
+        <div class="links">
+          <a href="#">GitHub</a>
+          <a href="#">Email</a>
+          <a href="#">LinkedIn</a>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-title">About</div>
+        <div class="about-text">
+          AI Engineer with hands-on experience in LLM fine-tuning, RAG systems, and multi-agent frameworks. Focused on building production-ready AI applications using LangChain, MCP, and prompt engineering. Currently pursuing MSc at Guangdong University of Technology.
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-title">Education</div>
+        <div class="edu-item">
+          <div class="edu-degree">M.Sc. in Computer Technology</div>
+          <div class="edu-school">Guangdong University of Technology</div>
+          <div class="edu-year">2024 - Present</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">B.Sc. in Software Engineering</div>
+          <div class="edu-school">Guangdong University of Finance</div>
+          <div class="edu-year">2020 - 2024</div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-title">Experience</div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-role">AI Algorithm Engineer (Intern)</span>
+            <span class="exp-date">2025.02 - Present</span>
+          </div>
+          <div class="exp-company">Zhongzhi Shutong Technology</div>
+          <ul class="exp-desc">
+            <li>Built multi-agent systems using LangGraph + MCP for automated workflow orchestration</li>
+            <li>Developed RAG pipeline with hybrid retrieval achieving 92% accuracy on domain queries</li>
+            <li>Fine-tuned Qwen2.5-7B on domain-specific data using LoRA for insurance QA</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-role">AI Development Intern</span>
+            <span class="exp-date">2024.07 - 2024.12</span>
+          </div>
+          <div class="exp-company">WeBank</div>
+          <ul class="exp-desc">
+            <li>Developed LLM-based data analysis tools with natural language to SQL conversion</li>
+            <li>Built prompt engineering framework for automated report generation</li>
+          </ul>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-title">Projects</div>
+
+        <div class="project-item">
+          <div class="proj-name">AI JD Resume Generator</div>
+          <div class="proj-desc">LLM-powered system that generates tailored resumes from JD descriptions. Supports ATS optimization, HITL review, and multi-format export.</div>
+          <div class="proj-tags">
+            <span>LangChain</span>
+            <span>RAG</span>
+            <span>Prompt Engineering</span>
+            <span>ATS</span>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="proj-name">Multi-Agent Research Assistant</div>
+          <div class="proj-desc">Collaborative multi-agent system for automated literature review and research synthesis using LangGraph + MCP protocol.</div>
+          <div class="proj-tags">
+            <span>LangGraph</span>
+            <span>MCP</span>
+            <span>Multi-Agent</span>
+            <span>A2A</span>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="proj-name">Insurance Domain LLM</div>
+          <div class="proj-desc">Fine-tuned Qwen2.5-7B on insurance domain data using LoRA. RAG-enhanced QA system with 92% accuracy.</div>
+          <div class="proj-tags">
+            <span>LoRA</span>
+            <span>Qwen2.5</span>
+            <span>RAG</span>
+            <span>Fine-tuning</span>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-title">Skills</div>
+        <div class="skills-group">
+          <div class="skill-label">AI / ML</div>
+          <div class="skill-items">LLM Fine-tuning, RAG, Multi-Agent, Prompt Engineering, MCP/A2A, LangChain, LangGraph</div>
+        </div>
+        <div class="skills-group">
+          <div class="skill-label">Languages & Frameworks</div>
+          <div class="skill-items">Python, PyTorch, FastAPI, Vue.js, SQL</div>
+        </div>
+        <div class="skills-group">
+          <div class="skill-label">Tools & Platforms</div>
+          <div class="skill-items">Docker, Git, Linux, Weights & Biases, HuggingFace</div>
+        </div>
+
+      </div>
+    </div>
+    <div class="label">Desktop (768px+)</div>
+  </div>
+
+  <!-- Mobile Mockup -->
+  <div>
+    <div class="mobile-frame">
+      <div class="notch"></div>
+      <div class="page-content design-a">
+        <div class="name">Baoyi, Yang</div>
+        <div class="title">AI Engineer</div>
+        <div class="links" style="gap:10px;">
+          <a href="#">GitHub</a>
+          <a href="#">Email</a>
+        </div>
+
+        <hr class="divider" style="margin:20px 0;">
+
+        <div class="section-title">About</div>
+        <div class="about-text" style="font-size:13px;">
+          AI Engineer with hands-on experience in LLM fine-tuning, RAG systems, and multi-agent frameworks.
+        </div>
+
+        <hr class="divider" style="margin:20px 0;">
+
+        <div class="section-title">Education</div>
+        <div class="edu-item">
+          <div class="edu-degree" style="font-size:13px;">M.Sc. Computer Technology</div>
+          <div class="edu-school" style="font-size:12px;">Guangdong Univ. of Technology</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree" style="font-size:13px;">B.Sc. Software Engineering</div>
+          <div class="edu-school" style="font-size:12px;">Guangdong Univ. of Finance</div>
+        </div>
+
+        <hr class="divider" style="margin:20px 0;">
+
+        <div class="section-title">Experience</div>
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-role" style="font-size:12px;">AI Algorithm Engineer</span>
+          </div>
+          <div class="exp-company" style="font-size:11px;">Zhongzhi Shutong</div>
+          <ul class="exp-desc" style="font-size:11px;">
+            <li>Multi-agent systems with LangGraph + MCP</li>
+            <li>RAG pipeline with 92% accuracy</li>
+          </ul>
+        </div>
+
+        <hr class="divider" style="margin:20px 0;">
+
+        <div class="section-title">Projects</div>
+        <div class="project-item" style="padding:8px;">
+          <div class="proj-name" style="font-size:12px;">AI JD Resume Generator</div>
+          <div class="proj-desc" style="font-size:10px;">LLM-powered tailored resume generation with ATS optimization</div>
+          <div class="proj-tags">
+            <span style="font-size:9px;">LangChain</span>
+            <span style="font-size:9px;">RAG</span>
+          </div>
+        </div>
+
+        <hr class="divider" style="margin:20px 0;">
+
+        <div class="section-title">Skills</div>
+        <div class="skills-group">
+          <div class="skill-label" style="font-size:11px;">AI / ML</div>
+          <div class="skill-items" style="font-size:12px;">LLM, RAG, Agent, Prompt Eng.</div>
+        </div>
+      </div>
+    </div>
+    <div class="label">Mobile (375px)</div>
+  </div>
+
+</div>
+
+<!-- Design Annotations Panel -->
+<div class="annotation">
+  <h2>Design Spec: Academic Minimal</h2>
+
+  <h3>Color Palette</h3>
+  <ul>
+    <li><span class="color-swatch" style="background:#1a1a1a;"></span> Primary text: #1a1a1a</li>
+    <li><span class="color-swatch" style="background:#555;"></span> Secondary text: #555555</li>
+    <li><span class="color-swatch" style="background:#888;"></span> Tertiary text: #888888</li>
+    <li><span class="color-swatch" style="background:#2563eb;"></span> Accent: #2563eb (Navy Blue)</li>
+    <li><span class="color-swatch" style="background:#eef2ff;"></span> Tag bg: #eef2ff</li>
+    <li><span class="color-swatch" style="background:#fafafa;"></span> Card bg: #fafafa</li>
+    <li><span class="color-swatch" style="background:#e5e5e5;"></span> Divider: #e5e5e5</li>
+    <li><span class="color-swatch" style="background:#ffffff;border-color:#ccc;"></span> Page bg: #ffffff</li>
+  </ul>
+
+  <h3>Typography</h3>
+  <ul>
+    <li>Body: Georgia, serif, 15px, line-height 1.75</li>
+    <li>UI elements: system-ui, sans-serif</li>
+    <li>Name: 28px, bold, -0.5px tracking</li>
+    <li>Section titles: 14px, uppercase, 1.5px letter-spacing, accent color</li>
+    <li>Project tags: 11px, accent bg</li>
+  </ul>
+
+  <h3>Layout</h3>
+  <ul>
+    <li>Max-width: 680px, centered</li>
+    <li>Padding: 48px vertical, 40px horizontal</li>
+    <li>Section divider: 1px solid #e5e5e5</li>
+    <li>Project cards: left border 3px accent</li>
+    <li>Mobile: 375px, reduced padding 20px</li>
+  </ul>
+
+  <h3>Content Sections (top to bottom)</h3>
+  <ol>
+    <li>Name + Title + Links</li>
+    <li>About (2-3 sentences)</li>
+    <li>Education</li>
+    <li>Experience (AI-focused)</li>
+    <li>Projects (top 3-4)</li>
+    <li>Skills (grouped)</li>
+  </ol>
+
+  <h3>Privacy Rules</h3>
+  <ul>
+    <li>No phone number</li>
+    <li>No age/birth date</li>
+    <li>Email via contact form or obfuscated</li>
+  </ul>
+
+  <h3>Responsive Breakpoints</h3>
+  <ul>
+    <li>Desktop: 768px+ (680px content)</li>
+    <li>Tablet: 768px (full width - 40px)</li>
+    <li>Mobile: 375px (full width - 40px)</li>
+  </ul>
+</div>
+
+</body>
+</html>

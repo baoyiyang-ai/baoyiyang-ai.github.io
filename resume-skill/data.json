@@ -1,0 +1,58 @@
+{
+  "name": "Your Name",
+  "role": "AI Engineer",
+  "location": "City, Country",
+  "bio": {
+    "zh": "你的简介",
+    "en": "Your bio"
+  },
+  "experience": [
+    {
+      "title": "Job Title",
+      "company": "Company Name",
+      "period": "2024 — Present",
+      "descriptions": {
+        "zh": ["职责描述1", "职责描述2"],
+        "en": ["Responsibility 1", "Responsibility 2"]
+      }
+    }
+  ],
+  "projects": [
+    {
+      "name": "Project Name",
+      "descriptions": {
+        "zh": "项目描述",
+        "en": "Project description"
+      },
+      "tags": ["Python", "LLM"],
+      "link": "https://github.com/user/repo"
+    }
+  ],
+  "aiWorks": [
+    {
+      "name": "AI Work Name",
+      "descriptions": {
+        "zh": "AI作品描述",
+        "en": "AI work description"
+      },
+      "tags": ["RAG", "Agent"],
+      "link": "https://github.com/user/ai-repo"
+    }
+  ],
+  "skills": {
+    "AI / ML": ["LLM", "RAG", "Agent", "Fine-tuning", "Prompt Engineering"],
+    "Programming": ["Python", "JavaScript"],
+    "Frameworks": ["PyTorch", "LangChain"]
+  },
+  "education": [
+    {
+      "degree": "B.S. Computer Science",
+      "school": "University Name",
+      "year": "2020"
+    }
+  ],
+  "social": {
+    "github": "https://github.com/your-username",
+    "linkedin": "https://linkedin.com/in/your-handle"
+  }
+}
